@@ -3,3 +3,6 @@
 !/collecteded_data_walk/
 .DS_Store
 !/README.md
+!/spp_map.html
+!/spp_map.py
+!/requirements.txt
