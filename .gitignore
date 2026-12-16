@@ -2,3 +2,4 @@
 !/.gitignore
 !/collecteded_data_walk/
 .DS_Store
+!/README.md
