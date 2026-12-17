@@ -50,7 +50,7 @@ def read_nav(path):
     return eph
 
 
-def read_obs(path):
+def read_obs(path, signals=None):
     """Return [(time text, seconds of GPS week, {satellite: pseudorange})]."""
     epochs = []
     header = True
@@ -63,6 +63,9 @@ def read_obs(path):
             epochs.append((" ".join(p[1:6]) + " " + p[6][:2], t, {}))
         elif line.startswith("G") and line[3:17].strip():
             epochs[-1][2][line[:3]] = float(line[3:17])
+            # In this walk file S1C is the fourth GPS observation.
+            if signals is not None and line[51:65].strip():
+                signals.setdefault(t, {})[line[:3]] = float(line[51:65])
     return epochs
 
 
@@ -157,10 +160,11 @@ def solve_linear(A, b):
     return x
 
 
-def spp(sats, show=False):
+def spp(sats, show=False, weights=None):
     """sats = {name: (X, Y, Z, dts, P)}. Return position, clock, PDOP, residuals."""
     if len(sats) < 4:
         return None
+    scales = [math.sqrt(weights[s]) for s in sats] if weights else None
     x = y = z = b = 0.0                       # start at Earth's centre
     for k in range(20):
         H, dP = [], []
@@ -174,9 +178,14 @@ def spp(sats, show=False):
             # measured - predicted, and one row of H
             dP.append(P + C * dts - (rho + b))
             H.append([(x - Xr) / rho, (y - Yr) / rho, (z - Z) / rho, 1.0])
-        # normal equations: (H^T H) d = H^T dP
-        N = [[sum(h[r] * h[c] for h in H) for c in range(4)] for r in range(4)]
-        w = [sum(h[r] * v for h, v in zip(H, dP)) for r in range(4)]
+        # Scale rows for weighted least squares. Keep raw H and dP for
+        # residuals in metres and ordinary geometric PDOP.
+        A, vobs = H, dP
+        if scales:
+            A = [[a * scale for a in row] for row, scale in zip(H, scales)]
+            vobs = [v * scale for v, scale in zip(dP, scales)]
+        N = [[sum(h[r] * h[c] for h in A) for c in range(4)] for r in range(4)]
+        w = [sum(h[r] * v for h, v in zip(A, vobs)) for r in range(4)]
         d = solve_linear(N, w)
         if d is None:
             return None
@@ -191,6 +200,8 @@ def spp(sats, show=False):
         return None
     res = {s: v - sum(h[j] * d[j] for j in range(4))
            for s, v, h in zip(sats, dP, H)}
+    if scales:
+        N = [[sum(h[r] * h[c] for h in H) for c in range(4)] for r in range(4)]
     q = []
     for j in range(3):
         col = solve_linear(N, [1.0 if r == j else 0.0 for r in range(4)])
