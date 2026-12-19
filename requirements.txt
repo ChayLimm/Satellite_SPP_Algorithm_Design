@@ -1,0 +1,2 @@
+# spp_map.py uses only the Python standard library (math, csv).
+# No third-party packages are required. Python >= 3.8 (uses math.dist).
