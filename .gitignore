@@ -3,3 +3,5 @@
 !/collecteded_data_walk/
 .DS_Store
 !/README.md
+!/satellites.ipynb
+!/signal_quality.ipynb
