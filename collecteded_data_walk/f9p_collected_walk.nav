@@ -1,7 +1,18 @@
      3.04           N: GNSS NAV DATA    M: Mixed            RINEX VERSION / TYPE
-CONVBIN 2.4.3                           20261212 081614 UTC PGM / RUN BY / DATE 
+CONVBIN 2.4.3                           20261219 034903 UTC PGM / RUN BY / DATE 
 format: u-blox UBX                                          COMMENT             
 log: /Users/chaylim/Documents/Sun Yat-Sen/Term 1/Satellite NCOMMENT             
+GPSA    .1676D-07  -.1490D-07  -.5960D-07   .1788D-06       IONOSPHERIC CORR    
+GPSB    .1290D+06  -.1802D+06   .6554D+05   .1311D+06       IONOSPHERIC CORR    
+QZSA    .2049D-07  -.5960D-06  -.5722D-05  -.7629D-05       IONOSPHERIC CORR    
+QZSB    .9011D+05   .1294D+07   .8323D+07  -.8389D+07       IONOSPHERIC CORR    
+BDSA    .3073D-07  -.5960D-07  -.3576D-06   .8941D-06       IONOSPHERIC CORR    
+BDSB    .1147D+06   .4915D+05  -.1245D+07   .1114D+07       IONOSPHERIC CORR    
+GPUT  -.2793967724D-08 -.532907052D-14 147456 2449          TIME SYSTEM CORR    
+GLUT  -.4656612873D-09  .000000000D+00      0    0          TIME SYSTEM CORR    
+QZUT   .6519258022D-08  .000000000D+00 180224 2449          TIME SYSTEM CORR    
+BDUT   .0000000000D+00  .000000000D+00 547494 1092          TIME SYSTEM CORR    
+    18    18  2330     7                                    LEAP SECONDS        
                                                             END OF HEADER       
 G01 2026 12 12 08 00 00  .108696054667D-03 -.761701812735D-11  .000000000000D+00
       .172000000000D+03  .115875000000D+03  .459733435457D-08 -.151539758822D+00
