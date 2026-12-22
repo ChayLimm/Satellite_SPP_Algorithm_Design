@@ -8,3 +8,5 @@
 !/requirements.txt
 !/sat_geometry_spp.py
 !/trajectory_comparison.py
+
+!/outliers.py
