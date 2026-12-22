@@ -6,5 +6,7 @@
 !/spp_map.html
 !/spp_map.py
 !/requirements.txt
+!/sat_geometry_spp.py
+!/trajectory_comparison.py
 
 !/outliers.py
